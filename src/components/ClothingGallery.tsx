@@ -3,6 +3,12 @@ import { Button } from "@/components/ui/button";
 import clothing1 from "@/assets/clothing-1.jpg";
 import clothing2 from "@/assets/clothing-2.jpg";
 import clothing3 from "@/assets/clothing-3.jpg";
+import clothing4 from "@/assets/clothing-4.jpg";
+import clothing5 from "@/assets/clothing-5.jpg";
+import clothing6 from "@/assets/clothing-6.jpg";
+import accessory1 from "@/assets/accessory-1.jpg";
+import accessory2 from "@/assets/accessory-2.jpg";
+import accessory3 from "@/assets/accessory-3.jpg";
 
 const clothingItems = [
   {
@@ -28,6 +34,54 @@ const clothingItems = [
     price: 198,
     image: clothing3,
     category: "Dresses",
+  },
+  {
+    id: 4,
+    name: "Wide-Leg Trousers",
+    brand: "Theory",
+    price: 245,
+    image: clothing4,
+    category: "Bottoms",
+  },
+  {
+    id: 5,
+    name: "Cashmere Ribbed Sweater",
+    brand: "Vince",
+    price: 365,
+    image: clothing5,
+    category: "Tops",
+  },
+  {
+    id: 6,
+    name: "Pleated Maxi Skirt",
+    brand: "Aritzia",
+    price: 168,
+    image: clothing6,
+    category: "Bottoms",
+  },
+  {
+    id: 7,
+    name: "Leather Tote Bag",
+    brand: "Mansur Gavriel",
+    price: 495,
+    image: accessory1,
+    category: "Accessories",
+  },
+  {
+    id: 8,
+    name: "Silk Neck Scarf",
+    brand: "Totême",
+    price: 145,
+    image: accessory2,
+    category: "Accessories",
+  },
+  {
+    id: 9,
+    name: "Gold Circle Jewelry Set",
+    brand: "Mejuri",
+    price: 225,
+    image: accessory3,
+    category: "Accessories",
   },
 ];
 
