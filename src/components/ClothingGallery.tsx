@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { Heart, Eye } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import clothing1 from "@/assets/clothing-1.jpg";
@@ -63,9 +64,10 @@ const ClothingGallery = () => {
         {/* Gallery grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {filteredItems.map((item, index) => (
-            <div 
+            <Link
+              to={`/product/${item.id}`}
               key={item.id}
-              className="group relative animate-fade-up"
+              className="group relative animate-fade-up block"
               style={{ animationDelay: `${index * 0.1}s` }}
             >
               {/* Image container */}
@@ -81,17 +83,23 @@ const ClothingGallery = () => {
                 
                 {/* Quick actions */}
                 <div className="absolute top-4 right-4 flex flex-col gap-2 opacity-0 translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-smooth">
-                  <button className="w-10 h-10 rounded-full bg-background/90 backdrop-blur-sm flex items-center justify-center shadow-soft hover:bg-background transition-smooth">
+                  <button 
+                    onClick={(e) => e.preventDefault()}
+                    className="w-10 h-10 rounded-full bg-background/90 backdrop-blur-sm flex items-center justify-center shadow-soft hover:bg-background transition-smooth"
+                  >
                     <Heart className="w-5 h-5 text-foreground" />
                   </button>
-                  <button className="w-10 h-10 rounded-full bg-background/90 backdrop-blur-sm flex items-center justify-center shadow-soft hover:bg-background transition-smooth">
+                  <button 
+                    onClick={(e) => e.preventDefault()}
+                    className="w-10 h-10 rounded-full bg-background/90 backdrop-blur-sm flex items-center justify-center shadow-soft hover:bg-background transition-smooth"
+                  >
                     <Eye className="w-5 h-5 text-foreground" />
                   </button>
                 </div>
                 
                 {/* Try-on button */}
                 <div className="absolute bottom-4 left-4 right-4 opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-smooth">
-                  <Button variant="hero" className="w-full">
+                  <Button variant="hero" className="w-full" onClick={(e) => e.preventDefault()}>
                     Try On Virtually
                   </Button>
                 </div>
@@ -110,7 +118,7 @@ const ClothingGallery = () => {
                 <h3 className="font-display text-lg font-medium text-foreground">{item.name}</h3>
                 <p className="text-lg font-semibold text-foreground">${item.price}</p>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
         
