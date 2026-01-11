@@ -2,27 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Heart, Eye } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import clothing1 from "@/assets/clothing-1.jpg";
-import clothing2 from "@/assets/clothing-2.jpg";
-import clothing3 from "@/assets/clothing-3.jpg";
-import clothing4 from "@/assets/clothing-4.jpg";
-import clothing5 from "@/assets/clothing-5.jpg";
-import clothing6 from "@/assets/clothing-6.jpg";
-import accessory1 from "@/assets/accessory-1.jpg";
-import accessory2 from "@/assets/accessory-2.jpg";
-import accessory3 from "@/assets/accessory-3.jpg";
-
-const clothingItems = [
-  { id: 1, name: "Silk Button Blouse", brand: "Everlane", price: 128, image: clothing1, category: "Tops" },
-  { id: 2, name: "Tailored Camel Blazer", brand: "COS", price: 275, image: clothing2, category: "Outerwear" },
-  { id: 3, name: "Flowing Midi Dress", brand: "Reformation", price: 198, image: clothing3, category: "Dresses" },
-  { id: 4, name: "Wide-Leg Trousers", brand: "Theory", price: 245, image: clothing4, category: "Bottoms" },
-  { id: 5, name: "Cashmere Ribbed Sweater", brand: "Vince", price: 365, image: clothing5, category: "Tops" },
-  { id: 6, name: "Pleated Maxi Skirt", brand: "Aritzia", price: 168, image: clothing6, category: "Bottoms" },
-  { id: 7, name: "Leather Tote Bag", brand: "Mansur Gavriel", price: 495, image: accessory1, category: "Accessories" },
-  { id: 8, name: "Silk Neck Scarf", brand: "Totême", price: 145, image: accessory2, category: "Accessories" },
-  { id: 9, name: "Gold Circle Jewelry Set", brand: "Mejuri", price: 225, image: accessory3, category: "Accessories" },
-];
+import { clothingItems } from "@/data/products";
 
 const categories = ["All", "Tops", "Dresses", "Outerwear", "Bottoms", "Accessories"];
 
@@ -46,7 +26,6 @@ const ClothingGallery = () => {
             </h2>
           </div>
           
-          {/* Category filters */}
           <div className="flex flex-wrap gap-2">
             {categories.map((category) => (
               <Button 
@@ -61,7 +40,6 @@ const ClothingGallery = () => {
           </div>
         </div>
         
-        {/* Gallery grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {filteredItems.map((item, index) => (
             <Link
@@ -70,7 +48,6 @@ const ClothingGallery = () => {
               className="group relative animate-fade-up block"
               style={{ animationDelay: `${index * 0.1}s` }}
             >
-              {/* Image container */}
               <div className="relative aspect-[3/4] rounded-2xl overflow-hidden bg-card mb-4">
                 <img 
                   src={item.image} 
@@ -78,10 +55,8 @@ const ClothingGallery = () => {
                   className="w-full h-full object-cover transition-smooth group-hover:scale-105"
                 />
                 
-                {/* Overlay on hover */}
                 <div className="absolute inset-0 bg-foreground/0 group-hover:bg-foreground/20 transition-smooth" />
                 
-                {/* Quick actions */}
                 <div className="absolute top-4 right-4 flex flex-col gap-2 opacity-0 translate-x-4 group-hover:opacity-100 group-hover:translate-x-0 transition-smooth">
                   <button 
                     onClick={(e) => e.preventDefault()}
@@ -97,14 +72,12 @@ const ClothingGallery = () => {
                   </button>
                 </div>
                 
-                {/* Try-on button */}
                 <div className="absolute bottom-4 left-4 right-4 opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-smooth">
                   <Button variant="hero" className="w-full" onClick={(e) => e.preventDefault()}>
                     Try On Virtually
                   </Button>
                 </div>
                 
-                {/* Category badge */}
                 <div className="absolute top-4 left-4">
                   <span className="px-3 py-1 bg-background/90 backdrop-blur-sm text-foreground text-xs font-medium rounded-full">
                     {item.category}
@@ -112,17 +85,56 @@ const ClothingGallery = () => {
                 </div>
               </div>
               
-              {/* Product info */}
-              <div className="space-y-1">
-                <p className="text-sm text-muted-foreground">{item.brand}</p>
+              {/* Product Details */}
+              <div className="space-y-2">
+                <div className="flex items-center justify-between">
+                  <p className="text-sm text-muted-foreground">{item.brand}</p>
+                  <p className="text-xs text-muted-foreground">{item.material}</p>
+                </div>
                 <h3 className="font-display text-lg font-medium text-foreground">{item.name}</h3>
-                <p className="text-lg font-semibold text-foreground">${item.price}</p>
+                <p className="text-sm text-muted-foreground line-clamp-2">{item.description}</p>
+                
+                {/* Price and Colors */}
+                <div className="flex items-center justify-between pt-2">
+                  <p className="text-lg font-semibold text-foreground">${item.price}</p>
+                  <div className="flex items-center gap-1.5">
+                    {item.colors.map((color, i) => (
+                      <span 
+                        key={i} 
+                        className="text-xs text-muted-foreground"
+                      >
+                        {color}{i < item.colors.length - 1 ? "," : ""}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+                
+                {/* Available Sizes */}
+                <div className="flex flex-wrap gap-1.5 pt-2">
+                  {item.sizes.slice(0, 5).map((size) => (
+                    <span 
+                      key={size}
+                      className="px-2.5 py-1 bg-muted text-muted-foreground text-xs rounded-md font-medium"
+                    >
+                      {size}
+                    </span>
+                  ))}
+                  {item.sizes.length > 5 && (
+                    <span className="px-2.5 py-1 bg-primary/10 text-primary text-xs rounded-md font-medium">
+                      +{item.sizes.length - 5} more
+                    </span>
+                  )}
+                </div>
+
+                {/* Fit Info */}
+                <p className="text-xs text-muted-foreground pt-1">
+                  Fit: {item.fit}
+                </p>
               </div>
             </Link>
           ))}
         </div>
         
-        {/* View all button */}
         <div className="text-center mt-12">
           <Button variant="outline" size="lg">
             View All Collection
